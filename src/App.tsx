@@ -45,6 +45,55 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const seoByRoute =
+      activeLegalDoc === 'privacidad'
+        ? {
+            title: 'Política de privacidad | DIVIPECA — Distribuidora Vito y Peppe, C.A.',
+            description:
+              'Política de privacidad de Distribuidora Vito y Peppe, C.A. (DIVIPECA), RIF J-060038278. Tratamiento de datos personales y contacto Info@divipeca.com.ve.',
+            canonical: 'https://www.divipeca.com.ve/privacidad',
+            ogTitle: 'Política de privacidad | DIVIPECA',
+          }
+        : activeLegalDoc === 'terminos'
+          ? {
+              title: 'Términos de uso | DIVIPECA — Distribuidora Vito y Peppe, C.A.',
+              description:
+                'Términos de uso del sitio web corporativo de Distribuidora Vito y Peppe, C.A. (DIVIPECA), RIF J-060038278.',
+              canonical: 'https://www.divipeca.com.ve/terminos',
+              ogTitle: 'Términos de uso | DIVIPECA',
+            }
+          : {
+              title: 'DIVIPECA | Operador Logístico 3PL en Guárico, Anzoátegui, Sucre y Bolívar',
+              description:
+                'DIVIPECA — Operador logístico 3PL y distribución desde 1990. 3.200 m², +1.200 paletas, flota propia y 99,5% OTIF en Guárico, Anzoátegui, Sucre y Bolívar. Solicite evaluación logística.',
+              canonical: 'https://www.divipeca.com.ve/',
+              ogTitle: 'DIVIPECA | Operador Logístico 3PL & Distribución',
+            };
+
+    document.title = seoByRoute.title;
+
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.href = seoByRoute.canonical;
+    }
+
+    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.content = seoByRoute.description;
+    }
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.content = seoByRoute.canonical;
+    }
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.content = seoByRoute.ogTitle;
+    }
+  }, [activeLegalDoc]);
+
   const scrollToAnchor = useCallback((anchor: string) => {
     const id = anchor.replace(/^#/, '');
     window.setTimeout(() => {
