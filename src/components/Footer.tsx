@@ -2,8 +2,25 @@ import React from 'react';
 import { ShieldCheck, MessageCircle, Mail, Instagram } from 'lucide-react';
 import { COMPANY_INFO, LOGISTICS_HUBS } from '../data/divipecaData';
 import { DivipecaLogo } from './DivipecaLogo';
+import type { LegalDocType } from './LegalPageView';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenLegal?: (doc: LegalDocType) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
+  const currentYear = new Date().getFullYear();
+
+  const handleLegalClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    doc: LegalDocType
+  ) => {
+    if (!onOpenLegal) return;
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onOpenLegal(doc);
+    }
+  };
   return (
     <footer className="bg-brand-green-dark text-brand-green-muted py-12 sm:py-16 border-t-2 border-brand-green text-xs relative">
       {/* Subtle tricolor divider line */}
@@ -37,7 +54,9 @@ export const Footer: React.FC = () => {
             </p>
 
             <div className="text-[11px] text-brand-green-muted space-y-1.5">
-              <div>Sede Matriz: {COMPANY_INFO.addressMatrix}</div>
+              <div>
+                <strong className="text-white">Dirección fiscal:</strong> {COMPANY_INFO.fiscalAddressOneLine}
+              </div>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href={COMPANY_INFO.whatsappUrl}
@@ -115,15 +134,53 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brand-green-muted/85">
-          <div>
-            © 1990 — 2026 {COMPANY_INFO.legalName}. Todos los derechos reservados.
+        {/* Permanent Legal Identification Block (5 lines, mobile stacked) */}
+        <div className="pt-6 space-y-1.5 text-[11px] sm:text-xs text-brand-green-muted/95 leading-relaxed">
+          <div className="font-semibold text-white">
+            © {currentYear} {COMPANY_INFO.name} · {COMPANY_INFO.legalName}
           </div>
-          <div className="flex items-center gap-4">
-            <span>RIF: {COMPANY_INFO.rif}</span>
-            <span>·</span>
-            <span>Operador Logístico 3PL</span>
+          <div className="font-mono text-brand-green-soft">
+            RIF {COMPANY_INFO.rif}
+          </div>
+          <div>
+            <strong className="text-white">Dirección fiscal:</strong>{' '}
+            {COMPANY_INFO.fiscalAddressOneLine}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{COMPANY_INFO.website}</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="text-white hover:text-brand-green-soft underline decoration-white/30 underline-offset-4 transition-colors"
+            >
+              {COMPANY_INFO.email}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-brand-green-soft underline decoration-white/30 underline-offset-4 transition-colors"
+            >
+              {COMPANY_INFO.whatsappDisplay}
+            </a>
+          </div>
+          <div className="pt-1.5 flex flex-wrap items-center gap-3 text-xs">
+            <a
+              href="/privacidad"
+              onClick={(e) => handleLegalClick(e, 'privacidad')}
+              className="text-white hover:text-brand-green-soft font-semibold underline decoration-white/40 underline-offset-4 transition-colors"
+            >
+              Política de privacidad
+            </a>
+            <span className="text-white/35" aria-hidden="true">|</span>
+            <a
+              href="/terminos"
+              onClick={(e) => handleLegalClick(e, 'terminos')}
+              className="text-white hover:text-brand-green-soft font-semibold underline decoration-white/40 underline-offset-4 transition-colors"
+            >
+              Términos de uso
+            </a>
           </div>
         </div>
       </div>

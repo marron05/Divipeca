@@ -16,6 +16,7 @@ import {
 import { COMPANY_INFO } from '../data/divipecaData';
 import { ProjectedLeadData } from '../types';
 import { PremiumSelect } from './PremiumSelect';
+import type { LegalDocType } from './LegalPageView';
 import {
   BUTTON_TRANSITION_CLASS,
   primaryButtonHover,
@@ -27,6 +28,7 @@ import {
 interface ContactSectionProps {
   selectedSource?: string;
   projectedLead?: ProjectedLeadData | null;
+  onOpenLegal?: (doc: LegalDocType) => void;
 }
 
 const MODALIDADES = [
@@ -57,6 +59,7 @@ function mapSedeIdToOption(sedeId: string): string {
 export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedSource = 'General',
   projectedLead = null,
+  onOpenLegal,
 }) => {
   const [modalidad, setModalidad] = useState<string>(MODALIDADES[0]);
   const [company, setCompany] = useState('');
@@ -66,6 +69,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [sedeInteres, setSedeInteres] = useState<string>(SEDE_O_ESTADO_OPTIONS[0]);
   const [volumenPaletas, setVolumenPaletas] = useState('');
   const [message, setMessage] = useState('');
+  const [acceptPrivacy, setAcceptPrivacy] = useState(false);
+  const [authorizeContact, setAuthorizeContact] = useState(false);
+  const [privacyError, setPrivacyError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   // Sync incoming projection from Proyector Mensual
@@ -119,9 +125,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!acceptPrivacy) {
+      setPrivacyError('Debe leer y aceptar la Política de privacidad para enviar su solicitud.');
+      return;
+    }
     if (!company.trim() || !name.trim() || !phone.trim() || !email.trim() || !sedeInteres.trim()) {
       return;
     }
+    setPrivacyError('');
     setSubmitted(true);
   };
 
@@ -135,6 +146,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSedeInteres(SEDE_O_ESTADO_OPTIONS[0]);
     setVolumenPaletas('');
     setMessage('');
+    setAcceptPrivacy(false);
+    setAuthorizeContact(false);
+    setPrivacyError('');
   };
 
   return (
@@ -199,6 +213,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
                     <div className="text-sm font-semibold text-white mt-0.5">
                       {COMPANY_INFO.operatingHours}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 text-brand-green-muted flex items-center justify-center shrink-0">
+                    <Building2 className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-brand-green-muted">
+                      Dirección fiscal
+                    </div>
+                    <div className="text-xs font-medium text-white/95 mt-0.5 leading-relaxed">
+                      {COMPANY_INFO.fiscalAddress}
                     </div>
                   </div>
                 </div>
@@ -521,6 +549,59 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     onChange={(e) => setMessage(e.target.value)}
                     className="w-full text-sm px-3.5 py-2.5 rounded-lg border border-neutral-300 bg-white text-ink placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green transition-[box-shadow,border-color] duration-200 resize-y"
                   />
+                </div>
+
+                {/* Privacidad y autorización de contacto */}
+                <div className="rounded-xl bg-surface-warm border border-brand-green-muted/70 p-3.5 space-y-2.5">
+                  <label className="flex items-start gap-2.5 text-xs text-ink cursor-pointer select-none">
+                    <input
+                      id="contact-privacy"
+                      type="checkbox"
+                      required
+                      checked={acceptPrivacy}
+                      onChange={(e) => {
+                        setAcceptPrivacy(e.target.checked);
+                        if (e.target.checked) setPrivacyError('');
+                      }}
+                      className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-brand-green accent-brand-green focus:ring-2 focus:ring-brand-green/35 shrink-0 cursor-pointer"
+                    />
+                    <span className="leading-snug">
+                      He leído y acepto la{' '}
+                      <a
+                        href="/privacidad"
+                        onClick={(e) => {
+                          if (!onOpenLegal) return;
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            onOpenLegal('privacidad');
+                          }
+                        }}
+                        className="text-brand-green font-semibold underline underline-offset-2 hover:text-brand-green-hover"
+                      >
+                        Política de privacidad
+                      </a>{' '}
+                      <span className="text-brand-red font-bold">*</span>
+                    </span>
+                  </label>
+
+                  <label className="flex items-start gap-2.5 text-[11px] text-ink-muted cursor-pointer select-none">
+                    <input
+                      id="contact-authorize"
+                      type="checkbox"
+                      checked={authorizeContact}
+                      onChange={(e) => setAuthorizeContact(e.target.checked)}
+                      className="mt-0.5 h-3.5 w-3.5 rounded border-neutral-300 text-brand-green accent-brand-green focus:ring-2 focus:ring-brand-green/35 shrink-0 cursor-pointer"
+                    />
+                    <span className="leading-snug">
+                      Autorizo que DIVIPECA me contacte por WhatsApp, teléfono o correo en relación con esta solicitud.
+                    </span>
+                  </label>
+
+                  {privacyError && (
+                    <p role="alert" className="text-[11px] font-semibold text-brand-red">
+                      {privacyError}
+                    </p>
+                  )}
                 </div>
 
                 <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

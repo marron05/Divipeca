@@ -13,9 +13,13 @@ import {
 
 interface NavbarProps {
   onOpenContact: (source?: string) => void;
+  onNavigateAnchor?: (anchor: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenContact,
+  onNavigateAnchor,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -45,6 +49,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     if (href === '#contacto') {
       e.preventDefault();
       onOpenContact(source || 'Menú');
+      return;
+    }
+    if (onNavigateAnchor) {
+      e.preventDefault();
+      onNavigateAnchor(href);
     }
   };
 
@@ -68,6 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           {/* Zone 1: Official uncropped DIVIPECA plaque + subtle text mark */}
           <a
             href="#inicio"
+            onClick={(e) => handleNavClick(e, '#inicio')}
             className="flex items-center gap-3 text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 rounded-lg"
           >
             <DivipecaLogo className="h-[58px] xl:h-[69px] w-auto" />

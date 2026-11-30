@@ -237,6 +237,7 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ onOpenCont
                   src={activeHub.image}
                   alt={`Instalaciones de DIVIPECA en ${activeHub.city}`}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
                 />
 

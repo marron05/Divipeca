@@ -6,6 +6,8 @@ import {
   OperationalPillar,
   CommercialAlliance,
 } from '../types';
+import barcelonaMejoradaImg from '../assets/images/barcelona_sede_mejorada_1795990506386.jpg';
+import vallePascuaMejoradaImg from '../assets/images/valle_pascua_mejorada_1795990506878.jpg';
 
 export const COMPANY_INFO = {
   name: 'DIVIPECA',
@@ -33,15 +35,17 @@ export const COMPANY_INFO = {
   instagramHandle: '@divipeca_',
   instagramUrl:
     'https://www.instagram.com/divipeca_?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==',
-  addressMatrix:
-    'Zona Industrial La Pascua, Av. Principal con Calle Los Cedros, Valle de la Pascua, Edo. Guárico, Venezuela.',
+  fiscalAddress:
+    'Calle Los Pinos Sur c/c Calle Guamachal, Local Nro. 18, Urb. Guamachal, Valle de la Pascua, Guárico, Zona Postal 2307',
+  fiscalAddressOneLine:
+    'Calle Los Pinos Sur c/c Calle Guamachal, Local Nro. 18, Urb. Guamachal, Valle de la Pascua, Guárico, ZP 2307',
 };
 
 export const IMAGES = {
   logoPlaque: '/assets/aistudio/Divipeca_fondo_blanco_15da3550.png',
   heroFleet: '/assets/aistudio/Fachada_09f64ac1.jpeg',
-  warehouseValle: '/assets/aistudio/valledelapascua_e2421766.jpeg',
-  hubBarcelona: '/assets/aistudio/barcelona_081164ad.jpg',
+  warehouseValle: vallePascuaMejoradaImg,
+  hubBarcelona: barcelonaMejoradaImg,
   hubBolivar: '/assets/aistudio/ciudad-bolivar_1ce20cf4.jpg',
   fleetLineup: '/assets/aistudio/Perfil_de_los_camiones_df9a41d0.jpeg',
   truckCloseup: '/assets/aistudio/Cami_n_c472f57c.jpeg',
@@ -298,7 +302,7 @@ export const LOGISTICS_HUBS: LogisticsHub[] = [
     city: 'Valle de la Pascua',
     state: 'Estado Guárico',
     zoneTag: 'Nodo Llanos',
-    role: 'Nodo Llanos · Sede Matriz',
+    role: 'Nodo Llanos · Centro Operativo',
     areaM2: 900,
     areaM2Label: '900 m²',
     palletsNominal: 340,
@@ -307,12 +311,12 @@ export const LOGISTICS_HUBS: LogisticsHub[] = [
     capacityShareLabel: '28,1%',
     securityTag: 'CCTV 24h',
     cardBullets: [
-      'Sede matriz operativa desde 1990 con cobertura en todo Guárico',
+      'Centro operativo activo desde 1990 con cobertura en todo Guárico',
       'Patio de maniobras y mantenimiento preventivo para flota de 5T a 12T',
       'Protocolos de sanidad, control de plagas y vigilancia CCTV 24h',
     ],
     description:
-      'Sede matriz de DIVIPECA desde 1990 con 900 m² (~340 paletas, 28,1% de la red). Punto neurálgico de recepción, consolidación y despacho directo hacia el Estado Guárico como base del Nodo Llanos.',
+      'Centro operativo en Valle de la Pascua desde 1990 con 900 m² (~340 paletas, 28,1% de la red). Punto neurálgico de recepción, consolidación y despacho directo hacia el Estado Guárico como base del Nodo Llanos.',
     coverage: [
       'Valle de la Pascua',
       'San Juan de los Morros',
