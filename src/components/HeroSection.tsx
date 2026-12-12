@@ -12,8 +12,8 @@ import {
   secondaryButtonTap,
 } from '../utils/motion';
 
-const YOUTUBE_VIDEO_ID = 'WTRqhosjOzw';
-const YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?controls=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
+const HERO_YOUTUBE_VIDEO_ID = 'UP6TcciKSzE';
+const HERO_YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${HERO_YOUTUBE_VIDEO_ID}?si=qmglc5qfsPKEAcPt&controls=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
 
 interface HeroSectionProps {
   onOpenContact: (source?: string) => void;
@@ -170,7 +170,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className={`inline-flex items-center gap-2 px-4.5 py-3 text-sm font-semibold text-ink hover:text-brand-green bg-white border border-neutral-200 hover:border-brand-green rounded-lg ${BUTTON_TRANSITION_CLASS} whitespace-nowrap cursor-pointer`}
               >
                 <Play className="w-4 h-4 text-brand-red shrink-0" />
-                <span>Ver video completo</span>
+                <span>Ver video institucional</span>
               </motion.a>
             </motion.div>
 
@@ -241,8 +241,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="hero-video-shell w-full rounded-2xl overflow-hidden border border-brand-green-muted/80 shadow-md bg-black">
               <div className="relative w-full aspect-video bg-black">
                 <iframe
-                  src={YOUTUBE_EMBED_SRC}
-                  title="Video institucional DIVIPECA"
+                  src={HERO_YOUTUBE_EMBED_SRC}
+                  title="Video de presentación DIVIPECA"
                   className="absolute inset-0 w-full h-full border-0"
                   allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
