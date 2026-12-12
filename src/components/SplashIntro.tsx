@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { SkipForward } from 'lucide-react';
 import { DivipecaLogo } from './DivipecaLogo';
 import { EASE_PREMIUM } from '../utils/motion';
 
@@ -52,13 +53,25 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
           ease: EASE_PREMIUM,
         },
       }}
-      onClick={finishIntro}
       role="status"
       aria-label="Cargando DIVIPECA"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-0 overflow-hidden select-none cursor-pointer transition-colors duration-700 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-0 overflow-hidden select-none transition-colors duration-700 ease-out ${
         isLogoPhase ? 'bg-[#EFEFEF]' : 'bg-[#C8C8C8]'
       }`}
     >
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          finishIntro();
+        }}
+        aria-label="Saltar introducción"
+        className="fixed top-5 right-5 sm:top-7 sm:right-8 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide text-neutral-700 bg-white/75 hover:bg-white border border-black/10 backdrop-blur-sm shadow-xs transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
+      >
+        <span>Saltar</span>
+        <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+
       {videoFailed ? (
         <DivipecaLogo className="h-24 sm:h-32 w-auto mix-blend-multiply" />
       ) : (

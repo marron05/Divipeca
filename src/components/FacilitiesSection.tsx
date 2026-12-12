@@ -36,6 +36,12 @@ interface FacilitiesSectionProps {
 
 const PILLAR_ICONS = [Truck, ShieldCheck, PackageCheck, Camera];
 
+const HUB_IMAGE_FALLBACKS: Record<string, string> = {
+  'barcelona-plc': '/assets/aistudio/barcelona_081164ad.jpg',
+  'ciudad-bolivar': '/assets/aistudio/Bolivar_perfil_20c26f4b.jpeg',
+  'valle-pascua': '/assets/aistudio/valledelapascua_e2421766.jpeg',
+};
+
 export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ onOpenContact }) => {
   const shouldReduceMotion = useReducedMotion();
   const [selectedHubId, setSelectedHubId] = useState<string>(LOGISTICS_HUBS[0].id);
@@ -232,13 +238,21 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({ onOpenCont
           >
             {/* Real Hub Photography Frame (local dark scrim ONLY over media) */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="relative rounded-2xl overflow-hidden border border-brand-green-muted/80 bg-black flex-1 min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm">
+              <div className="relative rounded-2xl overflow-hidden border border-brand-green-muted/80 bg-neutral-900 flex-1 min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm">
                 <img
+                  key={activeHub.id}
                   src={activeHub.image}
                   alt={`Instalaciones de DIVIPECA en ${activeHub.city}`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
+                  loading="eager"
+                  decoding="async"
+                  onError={(e) => {
+                    const fallback = HUB_IMAGE_FALLBACKS[activeHub.id];
+                    if (fallback && e.currentTarget.dataset.fallbackApplied !== '1') {
+                      e.currentTarget.dataset.fallbackApplied = '1';
+                      e.currentTarget.src = fallback;
+                    }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />

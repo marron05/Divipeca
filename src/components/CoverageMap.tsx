@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { MapPin, ArrowUpRight, Truck, Warehouse, CheckCircle2, Navigation, MessageCircle } from 'lucide-react';
 import { LogisticsHub } from '../types';
@@ -90,6 +90,12 @@ const HUB_PINS: HubPinMeta[] = [
   },
 ];
 
+const HUB_IMAGE_FALLBACKS: Record<string, string> = {
+  'barcelona-plc': '/assets/aistudio/barcelona_081164ad.jpg',
+  'ciudad-bolivar': '/assets/aistudio/Bolivar_perfil_20c26f4b.jpeg',
+  'valle-pascua': '/assets/aistudio/valledelapascua_e2421766.jpeg',
+};
+
 export const CoverageMap: React.FC<CoverageMapProps> = ({
   hubs,
   selectedHubId,
@@ -100,8 +106,17 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
   const activeHub = hubs.find((h) => h.id === selectedHubId) || hubs[0];
   const activePin = HUB_PINS.find((p) => p.hubId === selectedHubId) || HUB_PINS[0];
 
+  useEffect(() => {
+    hubs.forEach((hub) => {
+      if (hub.image) {
+        const img = new window.Image();
+        img.src = hub.image;
+      }
+    });
+  }, [hubs]);
+
   return (
-    <div className="mb-12 rounded-3xl border border-brand-green-muted/85 bg-white p-4 sm:p-6 lg:p-8 shadow-xs overflow-x-clip">
+    <div className="mb-12 rounded-3xl border border-brand-green-muted/85 bg-white p-4 sm:p-5 lg:p-6 shadow-xs overflow-x-clip">
       {/* Map Header Copy */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-brand-green-muted/70">
         <div>
@@ -130,7 +145,7 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
       {/* Interactive Split: Proportional Map Canvas (Left) + Synchronized Hub Ficha (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Map Canvas Container */}
-        <div className="lg:col-span-7 relative rounded-2xl bg-surface-warm border border-brand-green-muted/80 p-4 sm:p-6 flex flex-col justify-between overflow-visible">
+        <div className="lg:col-span-7 relative rounded-2xl bg-surface-warm border border-brand-green-muted/80 p-3 sm:p-5 flex flex-col justify-between overflow-visible">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Venezuela · Guárico, Anzoátegui, Sucre y Bolívar
@@ -141,8 +156,8 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
           </div>
 
           {/* Authentic Proportioned 640x543 Venezuela SVG + Pill Pins Overlay (generous top/right padding for Sucre & pins) */}
-          <div className="w-full pt-5 pr-4 pb-2 pl-1 sm:pt-7 sm:pr-6 sm:pb-2 sm:pl-2 overflow-visible">
-            <div className="relative w-full max-w-[720px] mx-auto aspect-[640/543] overflow-visible">
+          <div className="w-full pt-6 pr-5 pb-2 pl-1 sm:pt-8 sm:pr-7 sm:pb-2 sm:pl-1 overflow-visible">
+            <div className="relative w-full max-w-full mx-auto aspect-[640/543] overflow-visible">
               <svg
                 viewBox={VENEZUELA_VIEWBOX}
                 preserveAspectRatio="xMidYMid meet"
@@ -200,7 +215,7 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
                       strokeWidth={isSucre ? '1.1' : undefined}
                       strokeOpacity={isSucre ? 0.55 : undefined}
                       paintOrder={isSucre ? 'stroke' : undefined}
-                      fontSize={isSucre ? '8.2' : st.id === 'anzoategui' ? '9' : '10.5'}
+                      fontSize={isSucre ? '7.8' : st.id === 'anzoategui' ? '9' : '10.5'}
                       fontWeight="700"
                       textAnchor="middle"
                       className={`pointer-events-none select-none ${isSucre ? '' : 'tracking-tight'}`}
@@ -360,13 +375,21 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
                   {activeHub.role}
                 </p>
 
-                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-brand-green-muted/70 bg-surface-alt mb-4">
+                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-brand-green-muted/70 bg-neutral-100 mb-4">
                   <img
+                    key={activeHub.id}
                     src={activeHub.image}
                     alt={`Instalaciones de DIVIPECA en ${activeHub.city}`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center"
+                    loading="eager"
+                    decoding="async"
+                    onError={(e) => {
+                      const fallback = HUB_IMAGE_FALLBACKS[activeHub.id];
+                      if (fallback && e.currentTarget.dataset.fallbackApplied !== '1') {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = fallback;
+                      }
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
                   />
                 </div>
 

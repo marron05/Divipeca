@@ -6,8 +6,6 @@ import {
   OperationalPillar,
   CommercialAlliance,
 } from '../types';
-import barcelonaMejoradaImg from '../assets/images/barcelona_sede_mejorada_1795990506386.jpg';
-import vallePascuaMejoradaImg from '../assets/images/valle_pascua_mejorada_1795990506878.jpg';
 
 export const COMPANY_INFO = {
   name: 'DIVIPECA',
@@ -44,8 +42,8 @@ export const COMPANY_INFO = {
 export const IMAGES = {
   logoPlaque: '/assets/aistudio/Divipeca_fondo_blanco_15da3550.png',
   heroFleet: '/assets/aistudio/Fachada_09f64ac1.jpeg',
-  warehouseValle: vallePascuaMejoradaImg,
-  hubBarcelona: barcelonaMejoradaImg,
+  warehouseValle: '/images/sede-valle-pascua.jpg',
+  hubBarcelona: '/images/sede-barcelona.jpg',
   hubBolivar: '/assets/aistudio/ciudad-bolivar_1ce20cf4.jpg',
   fleetLineup: '/assets/aistudio/Perfil_de_los_camiones_df9a41d0.jpeg',
   truckCloseup: '/assets/aistudio/Cami_n_c472f57c.jpeg',
