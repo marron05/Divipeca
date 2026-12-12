@@ -12,6 +12,7 @@ interface SplashIntroProps {
 export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
   const shouldReduceMotion = useReducedMotion();
   const [videoFailed, setVideoFailed] = useState(false);
+  const [isLogoPhase, setIsLogoPhase] = useState(false);
   const completedRef = useRef(false);
 
   const finishIntro = useCallback(() => {
@@ -54,7 +55,9 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
       onClick={finishIntro}
       role="status"
       aria-label="Cargando DIVIPECA"
-      className="fixed inset-0 z-50 bg-[#F4F4F4] flex items-center justify-center px-3 sm:px-6 select-none cursor-pointer"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-0 overflow-hidden select-none cursor-pointer transition-colors duration-700 ease-out ${
+        isLogoPhase ? 'bg-[#EFEFEF]' : 'bg-[#C8C8C8]'
+      }`}
     >
       {videoFailed ? (
         <DivipecaLogo className="h-24 sm:h-32 w-auto mix-blend-multiply" />
@@ -66,9 +69,14 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
           playsInline
           preload="auto"
           aria-label="DIVIPECA — Operador Logístico 3PL"
+          onTimeUpdate={(e) => {
+            if (!isLogoPhase && e.currentTarget.currentTime >= 3.2) {
+              setIsLogoPhase(true);
+            }
+          }}
           onEnded={finishIntro}
           onError={() => setVideoFailed(true)}
-          className="w-[94vw] md:w-[min(92vw,960px)] h-auto max-h-[88vh] object-contain border-0 shadow-none bg-transparent rounded-none [mask-image:radial-gradient(ellipse_96%_94%_at_center,black_82%,transparent_100%)]"
+          className="w-screen aspect-video object-contain border-0 outline-none shadow-none rounded-none bg-transparent [@media(max-aspect-ratio:1/1)]:[mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] [@media(min-aspect-ratio:1/1)]:h-[100dvh] [@media(min-aspect-ratio:1/1)]:aspect-auto [@media(min-aspect-ratio:1/1)]:object-cover"
         />
       )}
     </motion.div>
