@@ -35,9 +35,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section id="inicio" className="relative pt-4 pb-12 lg:pt-6 lg:pb-16 bg-surface-warm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section
+      id="inicio"
+      className="hero-section relative pt-5 pb-12 lg:min-h-[calc(100svh-84px)] lg:flex lg:items-center lg:py-8 xl:py-10 bg-surface-warm"
+    >
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
@@ -49,7 +52,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   : { opacity: 0, y: 8 }
               }
               transition={{ duration: DUR_MED, ease: EASE_PREMIUM }}
-              className="inline-flex items-center gap-2.5 self-start px-3 py-1.5 rounded-lg bg-brand-green-soft/85 border border-brand-green-muted text-brand-green text-xs font-bold tracking-tight mb-4"
+              className="hero-badge inline-flex items-center gap-2.5 self-start px-3 py-1.5 rounded-lg bg-brand-green-soft/85 border border-brand-green-muted text-brand-green text-xs font-bold tracking-tight mb-4"
             >
               <span className="inline-flex h-2.5 w-4 rounded-xs overflow-hidden border border-black/10 shrink-0" aria-hidden="true">
                 <span className="w-1/3 h-full bg-brand-green" />
@@ -59,7 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span>{COMPANY_INFO.experienceBadge}</span>
             </motion.div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px]/tight font-extrabold tracking-tight text-ink mb-5 text-balance">
+            <h1 className="hero-title text-3xl sm:text-4xl lg:text-[40px] xl:text-[42px] lg:leading-[1.14] font-extrabold tracking-tight text-ink mb-4 lg:mb-5 text-balance">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={shouldReduceMotion ? { opacity: 1 } : { y: '100%', opacity: 0 }}
@@ -112,7 +115,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 delay: shouldReduceMotion ? 0 : 0.14,
                 ease: EASE_PREMIUM,
               }}
-              className="text-base sm:text-[17px] text-ink-muted leading-relaxed mb-6 font-normal"
+              className="hero-copy text-base sm:text-[17px] text-ink-muted leading-relaxed mb-5 lg:mb-6 font-normal"
             >
               Operación continua desde 1990 respaldando fabricantes, importadores y marcas líderes
               en <strong className="font-semibold text-ink">Guárico, Anzoátegui, Sucre y Bolívar</strong> con{' '}
@@ -135,17 +138,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 delay: shouldReduceMotion ? 0 : 0.22,
                 ease: EASE_PREMIUM,
               }}
-              className="flex flex-wrap items-center gap-3.5 mb-8"
+              className="hero-ctas flex flex-wrap items-center gap-3 mb-6 lg:mb-7"
             >
               <motion.button
                 type="button"
                 onClick={() => onOpenContact('Hero - Solicitar Evaluación Logística')}
                 whileHover={primaryButtonHover}
                 whileTap={primaryButtonTap}
-                className={`inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-hover rounded-lg ${BUTTON_TRANSITION_CLASS} cursor-pointer whitespace-nowrap shadow-sm`}
+                className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-hover rounded-lg ${BUTTON_TRANSITION_CLASS} cursor-pointer whitespace-nowrap shadow-sm`}
               >
                 <span>Solicitar Evaluación Logística</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </motion.button>
 
               <motion.a
@@ -153,9 +156,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={scrollToId('proyector')}
                 whileHover={secondaryButtonHover}
                 whileTap={secondaryButtonTap}
-                className={`inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-ink hover:text-brand-green bg-white border border-brand-green-muted hover:border-brand-green rounded-lg ${BUTTON_TRANSITION_CLASS} whitespace-nowrap cursor-pointer`}
+                className={`inline-flex items-center gap-2 px-4.5 py-3 text-sm font-semibold text-ink hover:text-brand-green bg-white border border-brand-green-muted hover:border-brand-green rounded-lg ${BUTTON_TRANSITION_CLASS} whitespace-nowrap cursor-pointer`}
               >
-                <Calculator className="w-4 h-4 text-brand-green" />
+                <Calculator className="w-4 h-4 text-brand-green shrink-0" />
                 <span>Abrir Proyector Mensual</span>
               </motion.a>
 
@@ -164,9 +167,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={scrollToId('video')}
                 whileHover={secondaryButtonHover}
                 whileTap={secondaryButtonTap}
-                className={`inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-ink hover:text-brand-green bg-white border border-neutral-200 hover:border-brand-green rounded-lg ${BUTTON_TRANSITION_CLASS} whitespace-nowrap cursor-pointer`}
+                className={`inline-flex items-center gap-2 px-4.5 py-3 text-sm font-semibold text-ink hover:text-brand-green bg-white border border-neutral-200 hover:border-brand-green rounded-lg ${BUTTON_TRANSITION_CLASS} whitespace-nowrap cursor-pointer`}
               >
-                <Play className="w-4 h-4 text-brand-red" />
+                <Play className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Ver video completo</span>
               </motion.a>
             </motion.div>
@@ -185,7 +188,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 delay: shouldReduceMotion ? 0 : 0.28,
                 ease: EASE_PREMIUM,
               }}
-              className="pt-5 border-t border-brand-green-muted/70 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs"
+              className="hero-pillars pt-4 lg:pt-5 border-t border-brand-green-muted/70 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs"
             >
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
@@ -235,7 +238,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }}
             className="lg:col-span-6 relative"
           >
-            <div className="rounded-2xl overflow-hidden border border-brand-green-muted/80 shadow-md bg-black">
+            <div className="hero-video-shell w-full rounded-2xl overflow-hidden border border-brand-green-muted/80 shadow-md bg-black">
               <div className="relative w-full aspect-video bg-black">
                 <iframe
                   src={YOUTUBE_EMBED_SRC}
