@@ -63,7 +63,7 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
         transition={{ duration: 0.3, ease: EASE_PREMIUM }}
         className="flex flex-col items-center text-center"
       >
-        <div className="mb-4 flex items-center justify-center">
+        <div className="flex items-center justify-center">
           {videoFailed ? (
             <DivipecaLogo className="h-24 sm:h-28 w-auto" />
           ) : (
@@ -80,12 +80,6 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
               className="w-48 sm:w-56 aspect-square object-contain mix-blend-multiply bg-transparent"
             />
           )}
-        </div>
-
-        <div className="flex items-center gap-2 text-xs sm:text-sm">
-          <span className="font-bold text-brand-green">Desde 1990</span>
-          <span className="text-brand-red font-bold" aria-hidden="true">·</span>
-          <span className="text-ink-muted font-semibold">Operador Logístico 3PL</span>
         </div>
       </motion.div>
     </motion.div>
