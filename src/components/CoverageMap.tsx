@@ -101,7 +101,7 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
   const activePin = HUB_PINS.find((p) => p.hubId === selectedHubId) || HUB_PINS[0];
 
   return (
-    <div className="mb-12 rounded-3xl border border-brand-green-muted/85 bg-white p-4 sm:p-6 lg:p-8 shadow-xs">
+    <div className="mb-12 rounded-3xl border border-brand-green-muted/85 bg-white p-4 sm:p-6 lg:p-8 shadow-xs overflow-x-clip">
       {/* Map Header Copy */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-brand-green-muted/70">
         <div>
@@ -130,8 +130,8 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
       {/* Interactive Split: Proportional Map Canvas (Left) + Synchronized Hub Ficha (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Map Canvas Container */}
-        <div className="lg:col-span-7 relative rounded-2xl bg-surface-warm border border-brand-green-muted/80 p-4 sm:p-6 flex flex-col justify-between">
-          <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="lg:col-span-7 relative rounded-2xl bg-surface-warm border border-brand-green-muted/80 p-4 sm:p-6 flex flex-col justify-between overflow-visible">
+          <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Venezuela · Guárico, Anzoátegui, Sucre y Bolívar
             </span>
@@ -140,15 +140,17 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
             </span>
           </div>
 
-          {/* Authentic Proportioned 640x543 Venezuela SVG + Pill Pins Overlay */}
-          <div className="relative w-full max-w-[560px] mx-auto aspect-[640/543]">
-            <svg
-              viewBox={VENEZUELA_VIEWBOX}
-              preserveAspectRatio="xMidYMid meet"
-              className="w-full h-full select-none block"
-              role="img"
-              aria-label="Mapa interactivo de cobertura operativa DIVIPECA en Guárico, Anzoátegui, Sucre y Bolívar"
-            >
+          {/* Authentic Proportioned 640x543 Venezuela SVG + Pill Pins Overlay (generous top/right padding for Sucre & pins) */}
+          <div className="w-full pt-5 pr-4 pb-2 pl-1 sm:pt-7 sm:pr-6 sm:pb-2 sm:pl-2 overflow-visible">
+            <div className="relative w-full max-w-[720px] mx-auto aspect-[640/543] overflow-visible">
+              <svg
+                viewBox={VENEZUELA_VIEWBOX}
+                preserveAspectRatio="xMidYMid meet"
+                overflow="visible"
+                className="w-full h-full select-none block overflow-visible"
+                role="img"
+                aria-label="Mapa interactivo de cobertura operativa DIVIPECA en Guárico, Anzoátegui, Sucre y Bolívar"
+              >
               {/* All other Venezuelan states in very soft grey */}
               {VENEZUELA_NEUTRAL_STATES.map((path, index) => (
                 <path
@@ -193,11 +195,15 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
                       x={st.labelX}
                       y={st.labelY}
                       fill="#FFFFFF"
-                      fillOpacity={isHubSelected ? 0.98 : 0.9}
-                      fontSize={isSucre ? '8.5' : st.id === 'anzoategui' ? '9' : '10.5'}
+                      fillOpacity={isHubSelected ? 1 : 0.94}
+                      stroke={isSucre ? '#1B5E20' : undefined}
+                      strokeWidth={isSucre ? '1.1' : undefined}
+                      strokeOpacity={isSucre ? 0.55 : undefined}
+                      paintOrder={isSucre ? 'stroke' : undefined}
+                      fontSize={isSucre ? '8.2' : st.id === 'anzoategui' ? '9' : '10.5'}
                       fontWeight="700"
                       textAnchor="middle"
-                      className="pointer-events-none select-none tracking-tight"
+                      className={`pointer-events-none select-none ${isSucre ? '' : 'tracking-tight'}`}
                     >
                       {st.name}
                     </text>
@@ -297,6 +303,7 @@ export const CoverageMap: React.FC<CoverageMapProps> = ({
                 </div>
               );
             })}
+            </div>
           </div>
 
           {/* Quick-tap Pill Bar */}
