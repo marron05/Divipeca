@@ -436,15 +436,6 @@ export const COMMERCIAL_ALLIANCES: CommercialAlliance[] = [
       'Operación 3PL con resguardo sanitario y cobertura regional en 4 estados.',
     logo: '/assets/aistudio/Logo-Alimentos-Botal_n_b8a762ca.png',
   },
-  {
-    id: 'fama-america',
-    name: 'Fama de América',
-    status: 'Relación histórica comprobada',
-    badge: 'Trayectoria',
-    description:
-      'Experiencia compartida en operaciones de alimentos en Venezuela desde 1990.',
-    logo: '/assets/aistudio/famadeamerica-logo_8c45559e.jpg',
-  },
 ];
 
 export interface ProyectorSedeOption {

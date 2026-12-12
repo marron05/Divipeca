@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
-import { SplashIntro } from './components/SplashIntro';
+import { SplashIntro, DIVIPECA_INTRO_SESSION_KEY } from './components/SplashIntro';
 import { HeroSection } from './components/HeroSection';
 import { StatsSection } from './components/StatsSection';
 import { VirtuousCircleSection } from './components/VirtuousCircleSection';
@@ -23,10 +23,19 @@ function resolveLegalRouteFromLocation(): LegalDocType | null {
   return null;
 }
 
+function shouldShowIntroInitially(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (resolveLegalRouteFromLocation() !== null) return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    return window.sessionStorage.getItem(DIVIPECA_INTRO_SESSION_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
-  const [showSplash, setShowSplash] = useState<boolean>(
-    () => resolveLegalRouteFromLocation() === null
-  );
+  const [showSplash, setShowSplash] = useState<boolean>(() => shouldShowIntroInitially());
   const [contactSource, setContactSource] = useState<string>('General');
   const [projectedLead, setProjectedLead] = useState<ProjectedLeadData | null>(null);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType | null>(() =>
