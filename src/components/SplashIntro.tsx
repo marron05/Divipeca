@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { DivipecaLogo } from './DivipecaLogo';
-import { IMAGES } from '../data/divipecaData';
 import { EASE_PREMIUM } from '../utils/motion';
 
 export const DIVIPECA_INTRO_SESSION_KEY = 'divipeca_intro_seen';
@@ -32,7 +31,7 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
       return;
     }
 
-    const maxDurationMs = videoFailed ? 1100 : 5200;
+    const maxDurationMs = videoFailed ? 1500 : 12000;
     const timer = window.setTimeout(finishIntro, maxDurationMs);
     return () => window.clearTimeout(timer);
   }, [finishIntro, shouldReduceMotion, videoFailed]);
@@ -48,40 +47,30 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
       exit={{
         opacity: 0,
         transition: {
-          duration: 0.35,
+          duration: 0.4,
           ease: EASE_PREMIUM,
         },
       }}
       onClick={finishIntro}
       role="status"
       aria-label="Cargando DIVIPECA"
-      className="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center px-6 select-none cursor-pointer"
+      className="fixed inset-0 z-50 bg-[#F4F4F4] flex items-center justify-center px-3 sm:px-6 select-none cursor-pointer"
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-        className="flex flex-col items-center text-center"
-      >
-        <div className="flex items-center justify-center">
-          {videoFailed ? (
-            <DivipecaLogo className="h-24 sm:h-28 w-auto" />
-          ) : (
-            <video
-              src="/divipeca-logo-animado.mp4"
-              poster={IMAGES.logoPlaque}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              aria-label="DIVIPECA — Operador Logístico 3PL"
-              onEnded={finishIntro}
-              onError={() => setVideoFailed(true)}
-              className="w-48 sm:w-56 aspect-square object-contain mix-blend-multiply bg-transparent"
-            />
-          )}
-        </div>
-      </motion.div>
+      {videoFailed ? (
+        <DivipecaLogo className="h-24 sm:h-32 w-auto mix-blend-multiply" />
+      ) : (
+        <video
+          src="/divipeca-intro.mp4"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          aria-label="DIVIPECA — Operador Logístico 3PL"
+          onEnded={finishIntro}
+          onError={() => setVideoFailed(true)}
+          className="w-[94vw] md:w-[min(92vw,960px)] h-auto max-h-[88vh] object-contain border-0 shadow-none bg-transparent rounded-none [mask-image:radial-gradient(ellipse_96%_94%_at_center,black_82%,transparent_100%)]"
+        />
+      )}
     </motion.div>
   );
 };
