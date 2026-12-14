@@ -12,8 +12,8 @@ import {
   secondaryButtonTap,
 } from '../utils/motion';
 
-const HERO_YOUTUBE_VIDEO_ID = 'UP6TcciKSzE';
-const HERO_YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${HERO_YOUTUBE_VIDEO_ID}?si=qmglc5qfsPKEAcPt&controls=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
+const HERO_YOUTUBE_VIDEO_ID = 'JKK1ypo9t9s';
+const HERO_YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${HERO_YOUTUBE_VIDEO_ID}?controls=1&rel=0&playsinline=1&modestbranding=1`;
 
 interface HeroSectionProps {
   onOpenContact: (source?: string) => void;

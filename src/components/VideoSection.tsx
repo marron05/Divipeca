@@ -3,7 +3,7 @@ import { Play, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const YOUTUBE_VIDEO_ID = 'WTRqhosjOzw';
 
-const YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?controls=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
+const YOUTUBE_EMBED_SRC = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?controls=1&rel=0&playsinline=1&modestbranding=1`;
 
 export const VideoSection: React.FC = () => {
   return (
